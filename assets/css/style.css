@@ -1,0 +1,317 @@
+/* Primeiros Passos — baseline v1
+   Visual simples e limpo, mobile-first.
+   Paleta suave de loja de bebê: azul-céu (referência à fachada com a nuvem),
+   branco e tons pastel. Sem frameworks. */
+
+:root {
+  --ceu: #7ec8e3;
+  --ceu-escuro: #3d8fb5;
+  --ceu-claro: #eaf6fb;
+  --nuvem: #ffffff;
+  --texto: #33424e;
+  --texto-suave: #5d7180;
+  --areia: #fdf6ec;
+  --whats: #25d366;
+  --whats-escuro: #1eb85a;
+  --borda: #d9ecf4;
+  --raio: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--nuvem);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+main {
+  display: block;
+}
+
+section {
+  padding: 2rem 1.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--ceu-escuro);
+  margin: 0 0 0.75rem;
+}
+
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.45rem; margin-top: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+section > h2:first-child,
+section > h3:first-child {
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+a {
+  color: var(--ceu-escuro);
+}
+
+/* Cabeçalho */
+.site-header {
+  background: var(--ceu);
+  color: var(--nuvem);
+  text-align: center;
+  padding: 1.25rem 1rem 1.5rem;
+  border-bottom-left-radius: 50% 24px;
+  border-bottom-right-radius: 50% 24px;
+}
+
+.site-header .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.site-header .tagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  background: var(--ceu-claro);
+  max-width: none;
+}
+
+.hero h1 em {
+  font-style: italic;
+}
+
+.hero .rating {
+  display: inline-block;
+  background: var(--nuvem);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+  color: var(--ceu-escuro);
+}
+
+.hero .hero-info {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Horário de Natal */
+.natal {
+  background: var(--areia);
+  border-radius: var(--raio);
+  margin-top: 1.5rem;
+}
+
+.natal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.natal-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--borda);
+}
+
+.natal-list li:last-child {
+  border-bottom: none;
+}
+
+/* Categorias */
+.categoria {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.1rem 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--nuvem);
+}
+
+.categoria .tamanhos {
+  font-weight: 600;
+  color: var(--ceu-escuro);
+}
+
+/* Botões de WhatsApp */
+.btn-whats {
+  display: inline-block;
+  background: var(--whats);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+}
+
+.btn-whats:hover,
+.btn-whats:focus {
+  background: var(--whats-escuro);
+}
+
+.btn-grande {
+  font-size: 1.1rem;
+  padding: 0.85rem 1.6rem;
+}
+
+/* Como comprar */
+.como-comprar {
+  background: var(--ceu-claro);
+  border-radius: var(--raio);
+}
+
+.passos {
+  list-style: none;
+  counter-reset: passo;
+  padding: 0;
+  margin: 0;
+}
+
+.passos li {
+  counter-increment: passo;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--ceu);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* História */
+.historia {
+  text-align: center;
+}
+
+.historia .desde {
+  color: var(--ceu-escuro);
+  margin-bottom: 0.25rem;
+}
+
+.historia .desde span {
+  font-size: 2.2rem;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+
+/* Avaliações */
+.avaliacoes {
+  text-align: center;
+  background: var(--ceu-claro);
+  border-radius: var(--raio);
+}
+
+.avaliacoes .nota-grande {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--ceu-escuro);
+  margin: 0;
+  line-height: 1;
+}
+
+/* Como chegar */
+.endereco-card {
+  font-style: normal;
+  background: var(--ceu-claro);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.referencia {
+  font-weight: 600;
+  color: var(--ceu-escuro);
+}
+
+.horarios {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.horarios td {
+  padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.horarios td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* FAQ */
+.faq .pergunta {
+  border-bottom: 1px solid var(--borda);
+  padding: 0.75rem 0;
+}
+
+.faq .pergunta:last-child {
+  border-bottom: none;
+}
+
+/* CTA final */
+.cta-final {
+  text-align: center;
+  background: var(--ceu);
+  color: #fff;
+  max-width: none;
+}
+
+.cta-final h2 {
+  color: #fff;
+}
+
+/* Rodapé */
+.site-footer {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* Telas maiores */
+@media (min-width: 700px) {
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.7rem; }
+
+  section {
+    padding: 2.5rem 2rem;
+  }
+
+  .categorias .categoria {
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+}
